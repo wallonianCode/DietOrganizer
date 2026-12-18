@@ -61,8 +61,8 @@ private:
      * of correcting a spelling mistake.
      */
     std::string name_;
-    IngredientCategory category_;
-    MeasurementUnit defaultUnit_;
+    IngredientCategory category_; // vegetable, meat etc
+    MeasurementUnit defaultUnit_; // preferred or default unit of measurement
 };
 
 }
