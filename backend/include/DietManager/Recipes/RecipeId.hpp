@@ -32,7 +32,6 @@ public:
      * cannot bind to an lvalue.
      */
     bool operator==(const RecipeId&) const noexcept = default;
-    
 private:
     std::uint64_t value_;
 };

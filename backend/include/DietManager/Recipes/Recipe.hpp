@@ -8,9 +8,10 @@
 
 #include "..\Ingredients\Ingredient.hpp"
 #include "RecipeId.hpp"
+#include "PreparationStep.hpp"
 
 
-namespace DietManager::Recipe
+namespace DietManager::Recipes
 {
 class Recipe
 {
@@ -37,19 +38,30 @@ public:
      *  - the caller does not need to know whether the underlying collection 
      *    is a vector or another contiguous container.
      */
-    std::span<const IngredientId> getIngredients() const noexcept;
+    std::span<const RecipeIngredient> getIngredients() const noexcept;
+    std::span<const PreparationStep> getPreparationSteps() const noexcept;
 
     const std::string& getName() const noexcept;
     const std::string& getDescription() const noexcept;
 
+
     void setName(std::string name);
     void setDescription(std::string description);
+    void setIngredients(std::vector<RecipeIngredient> ingredients);
+    void setPreparationSteps(std::vector<PreparationStep> preparationSteps);
 
+    /**
+     * This function should check whether the ingredient already exists.
+     * If it does, please combine the quantities.
+     */
+    void addIngredient(RecipeIngredient ingredient);
+    void removeIngredient(IngredientId id);
 private:
     RecipeId id_;
     std::string name_;
     std::string description_;
-    std::vector<IngredientId> ingredients;
+    std::vector<PreparationStep> preparationSteps_;
+    std::vector<RecipeIngredient> ingredients_;
     
 };
 }
