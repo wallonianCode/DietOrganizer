@@ -1,8 +1,9 @@
 #ifndef RECIPE_EXECUTION_H
 #define RECIPE_EXECUTION_H
 
-#include "PreparationStep.hpp"
-
+#include "../Recipes/PreparationStep.hpp"
+#include "../Recipes/RecipeId.hpp"
+#include "StepExecution.hpp"
 
 namespace DietManager::Recipes
 {
@@ -18,9 +19,9 @@ public:
 
 
 private:
-    RecipeId recipeId_;
+		Recipe::RecipeId recipeId_;
     std::vector<StepExecution> stepExecutions_;
 };
-};
+}
 
 #endif

@@ -1,8 +1,9 @@
 #ifndef RECIPE_ID_H
 #define RECIPE_ID_H
 
+#include <cstdint>
 
-namespace DietManager::Recipe
+namespace DietManager::Recipes
 {
 class RecipeId {
 public:

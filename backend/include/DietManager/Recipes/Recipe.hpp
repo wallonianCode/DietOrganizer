@@ -5,10 +5,10 @@
 #include <span>
 #include <string>
 
-
-#include "..\Ingredients\Ingredient.hpp"
+#include "../Ingredients/IngredientId.hpp"
 #include "RecipeId.hpp"
 #include "PreparationStep.hpp"
+#include "RecipeIngredient.hpp"
 
 
 namespace DietManager::Recipes
@@ -21,10 +21,10 @@ public:
      * throwing. Therefore, no "noexcept" keyword is added to this
      * constructor.
     */
-    explicit Recipe(RecipeId_ id, 
+    explicit Recipe(RecipeId id, 
                     std::string name,
                     std::string description,
-                    std::vector<IngredientId> ingredients);
+                    std::vector<DietManager::Ingredients::IngredientId> ingredients);
 
     RecipeId getId() const noexcept;
 

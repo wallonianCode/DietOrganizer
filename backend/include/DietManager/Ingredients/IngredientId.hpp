@@ -1,6 +1,7 @@
 #ifndef INGREDIENT_ID_H
 #define INGREDIENT_ID_H
 
+#include <cstdint>
 /*
  * A namespace has two purposes:
  * 1. Avoiding name collisions

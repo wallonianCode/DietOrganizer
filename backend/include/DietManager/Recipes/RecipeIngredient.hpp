@@ -1,8 +1,8 @@
 #ifndef RECIPE_INGREDIENT_H
 #define RECIPE_INGREDIENT_H
 
-#include "IngredientId.hpp"
-#include "MeasurementUnit.hpp"
+#include "../Ingredients/IngredientId.hpp"
+#include "../Ingredients/MeasurementUnit.hpp"
 
 /**
  * Bean: object that exposes its internal data through accessors and 
@@ -15,7 +15,7 @@
  *  - 
  * Henceforth, this is not really a bean.
  */
-namespace DietManager::Ingredients
+namespace DietManager::Recipes
 {
 
 /**

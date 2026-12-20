@@ -1,13 +1,15 @@
 #ifndef STEP_EXECUTION_H
 #define STEP_EXECUTION_H
 
+#include "../Recipes/PreparationStepId.hpp"
 
 namespace DietManager::Execution
 {
 class StepExecution
 {
 public:
-    explicit StepExecution(PreparationStepId stepId);
+    explicit StepExecution(
+				DietManager::Recipes::PreparationStepId stepId);
 
     void complete() noexcept;
     void reset() noexcept;
@@ -22,7 +24,9 @@ private:
      * You should be able to rebuild a partial recipe execution 
      * based on the saved completion state of the different steps.
      */
-    PreparationStepId stepId_;
+		DietManager::Recipes::PreparationStepId stepId_;
     bool completed_{false};
 };
 }
+
+#endif
