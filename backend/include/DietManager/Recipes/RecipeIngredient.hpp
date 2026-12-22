@@ -26,23 +26,23 @@ class RecipeIngredient
 {
 public:
     RecipeIngredient(
-        IngredientId ingredientId,
+        DietManager::Ingredients::IngredientId ingredientId,
         double quantity,
-        MeasurementUnit unit
+        DietManager::Ingredients::MeasurementUnit unit
     );
 
-    IngredientId getIngredientId() const noexcept;
+		DietManager::Ingredients::IngredientId getIngredientId() const noexcept;
     double getQuantity() const noexcept;
-    MeasurementUnit getUnit() const noexcept;
+		DietManager::Ingredients::MeasurementUnit getUnit() const noexcept;
 
 private:
-    IngredientId ingredientId_;
+		DietManager::Ingredients::IngredientId ingredientId_;
     double quantity_;
     /**
      * the unit as described in a recipe might differ from the 
      * default unit defined in the Ingredient object whose ID is hold.
      */ 
-    MeasurementUnit unit_;
+		DietManager::Ingredients::MeasurementUnit unit_;
 };
 
 }

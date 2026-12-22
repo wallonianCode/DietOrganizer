@@ -27,12 +27,6 @@ public:
     const std::string& getInstruction() const noexcept;
     std::chrono::minutes getEstimatedDuration() const noexcept;
  
-    //TODO
-    /*
-     * develop a RecipeExecution class that records a completion status.
-     */
-
-
 private:
     std::string instruction_;
     std::chrono::minutes estimatedDuration_;

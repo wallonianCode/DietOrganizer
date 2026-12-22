@@ -7,8 +7,8 @@
 
 #include "../Ingredients/IngredientId.hpp"
 #include "RecipeId.hpp"
-#include "PreparationStep.hpp"
 #include "RecipeIngredient.hpp"
+#include "PreparationStep.hpp"
 
 
 namespace DietManager::Recipes
@@ -38,8 +38,10 @@ public:
      *  - the caller does not need to know whether the underlying collection 
      *    is a vector or another contiguous container.
      */
-    std::span<const RecipeIngredient> getIngredients() const noexcept;
-    std::span<const PreparationStep> getPreparationSteps() const noexcept;
+    std::span<const DietManager::Recipes::RecipeIngredient> 
+			getIngredients() const noexcept;
+    std::span<const DietManager::Recipes::PreparationStep> 
+			getPreparationSteps() const noexcept;
 
     const std::string& getName() const noexcept;
     const std::string& getDescription() const noexcept;
@@ -55,7 +57,7 @@ public:
      * If it does, please combine the quantities.
      */
     void addIngredient(RecipeIngredient ingredient);
-    void removeIngredient(IngredientId id);
+    void removeIngredient(DietManager::Ingredients::IngredientId id);
 private:
     RecipeId id_;
     std::string name_;
