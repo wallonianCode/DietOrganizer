@@ -2,7 +2,7 @@
 #define INGREDIENT_H
 
 #include <string>
-
+#include <utility> // std::move
 #include "IngredientCategory.hpp"
 #include "IngredientId.hpp"
 #include "MeasurementUnit.hpp"
@@ -35,16 +35,18 @@ public:
   Ingredient(IngredientId id, std::string name, IngredientCategory category,
              MeasurementUnit defaultUnit);
 
-  IngredientId getId() const;
-  const std::string &getName() const;
-  IngredientCategory getCategory() const;
-  MeasurementUnit getDefaultUnit() const;
+  IngredientId getId() const noexcept;
+  const std::string &getName() const noexcept;
+  IngredientCategory getCategory() const noexcept;
+  MeasurementUnit getDefaultUnit() const noexcept;
 
   /**
    * Setting simply writes the attribute again.
    * In this case, since it is a simple copy, a reference makes more sense.
    */
-  void setName(const std::string &name);
+	void setName(const std::string& name);
+	void setCategory(IngredientCategory category) noexcept;
+	void setDefaultUnit(MeasurementUnit defaultUnit) noexcept;
 
 private:
   IngredientId id_;

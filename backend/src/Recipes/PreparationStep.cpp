@@ -6,10 +6,8 @@
 namespace DietManager::Recipes
 {
 
-PreparationStep::PreparationStep(
-    std::string instruction,
-    std::chrono::minutes estimatedDuration
-)
+PreparationStep::PreparationStep(std::string instruction,
+                                 std::chrono::minutes estimatedDuration)
     : instruction_(std::move(instruction)),
       estimatedDuration_(estimatedDuration)
 {
@@ -25,17 +23,13 @@ std::chrono::minutes PreparationStep::getEstimatedDuration() const noexcept
     return estimatedDuration_;
 }
 
-std::ostream& operator<<(
-    std::ostream& os,
-    const PreparationStep& step
-)
+std::ostream& operator<<(std::ostream& os, const PreparationStep& step)
 {
     os << step.getInstruction()
-       << " (Estimated duration: "
-       << step.getEstimatedDuration().count()
+       << " (Estimated duration: " << step.getEstimatedDuration().count()
        << " minutes)";
 
     return os;
 }
 
-}
+} // namespace DietManager::Recipes

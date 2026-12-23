@@ -22,3 +22,9 @@ CMakeCache.txt
 CMakeFiles/
 cmake_install.cmake
 Makefile
+
+# Temporary files
+*.swp
+
+# Cache
+.cache/*
