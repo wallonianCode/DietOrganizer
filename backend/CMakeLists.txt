@@ -143,6 +143,18 @@ target_link_libraries(DietManagerBackendTests
         GTest::gtest_main
 )
 
+#[[
+	Loads a CMake module supplied by GoogleTest.
+	This provides additional CMake functions, notably:
+		gtest_discover_tests()
+	The target "GTest::gtest_main" has already been made 
+	available by fetch_content() in the top-level CMakeLists file.
+
+]]
+include(GoogleTest)
+
+gtest_discover_tests(DietManagerBackendTests)
+
 
 #[[
 	This build process produces two main artifacts:
