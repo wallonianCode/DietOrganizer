@@ -29,7 +29,35 @@ jobs:
     # individual operations performed by a job
     steps:
       - name: Checkout repository
-        # uses: invokes an existing GitHub Action
+        #[[
+        # uses: invokes an existing GitHub Action 
+        #       (rather than execute a shell command).
+        # In this case:
+        #   - GitHub Action is 'checkout'
+        #   -> this action is provided by the actions organisation
+        #   -> version 6 is used.
+        #
+        # Checkout: 
+        #   GitHub does not automatically put the repository's source 
+        #   code into the machine that executes the CI workflow.
+        #   It starts a temporary machine (called a runner) to execute 
+        #   the workflow.
+        #   The runner essentially is a virtual machine with:
+        #   - Ubuntu installed
+        #   - Some preinstalled development tools.
+        #   - No DietManager source code.
+        #   That machine needs to obtain the project files.
+        #   Checkout is a github Action that executes a predefined 
+        #   program that retrieves your repository's contents and 
+        #   places them in the runner's working directory.
+        #   Conceptually, this particular action executes something 
+        #   similar to a git clone.
+        #   The name "Checkout" comes from Git terminology.
+        #   In Git, "checkout" means selecting a particular revision
+        #   or branch and making its files available in your working 
+        #   directory.
+        #
+        #]] 
         uses: actions/checkout@v6
 
       - name: Install dependencies
