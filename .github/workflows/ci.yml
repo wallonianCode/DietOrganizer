@@ -1,0 +1,58 @@
+name: DietManager CI
+
+# on: events that trigger the workflow
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - 'feature/**'
+  #[[
+  # git pull: A git command.
+  #           Retrieves changes from a remote repos and integrates them 
+  #           into your local branch.
+  # Pull request: A github feature.
+  #               Allows developers to propose merging one branch into 
+  #               another.
+  #]]
+  pull_request:
+    branches:
+      - main
+      - develop
+
+# jobs: Independent jobw executed by the workflow
+jobs:
+  build-and-test:
+    # runs-on: Operating System of the execution environment
+    runs-on: ubuntu-latest
+
+    # individual operations performed by a job
+    steps:
+      - name: Checkout repository
+        # uses: invokes an existing GitHub Action
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        # run: executes a shell command
+        run: |
+          #[[
+          # apt-get is traditionally preferred in scripts over apt:
+          # 1. Stable Interface: its command-line interface is designed 
+          #    for scripting and is less likely to change.
+          # 2. Predictable Output: apt is primarily designed for 
+          #    interactive terminal use and may display progress bars 
+          #    and other presentation-oriented output.
+          # 3. Automation: apt-get provides predictable behaviour in 
+          #    automated environment.
+          #]]
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build g++
+
+      - name: Configure CMake
+        run: cmake -S . -B build -G Ninja
+
+      - name: Build project
+        run: cmake --build build
+
+      - name: Run tests
+        run: ctest --test-dir build --output-on-failure
