@@ -77,6 +77,7 @@ void Recipe::addIngredient(RecipeIngredient ingredient)
 {
 	ingredients_.push_back(ingredient);
 }
+
 void Recipe::removeIngredient(DietManager::Ingredients::IngredientId id)
 {
 	std::vector<RecipeIngredient>::iterator itIngredient = 
