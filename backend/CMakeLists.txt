@@ -118,3 +118,37 @@ target_sources(DietManagerBackend
         # Shopping
         src/Shopping/ShoppingList.cpp
 )
+
+
+add_executable(DietManagerBackendTests
+    tests/Ingredients/IngredientTests.cpp
+		tests/Recipes/RecipeIngredientTests.cpp
+    tests/Recipes/PreparationStepTests.cpp
+    tests/Recipes/RecipeTests.cpp
+)
+
+
+#[[
+	In CMake, a target represents a build artifact or 
+	a logical build component.
+	add_library() creates a library target.
+	add_executable() creates an executable target.
+
+	target_link_libraries() declares which libraries a 
+	target depends on.
+]]
+target_link_libraries(DietManagerBackendTests
+    PRIVATE
+        DietManagerBackend
+        GTest::gtest_main
+)
+
+
+#[[
+	This build process produces two main artifacts:
+		-> libDietManagerBackend.a - the static library containing the 
+			  												 backend implementation
+		-> DietManagerBackendTests - an executable containing the unit 
+																 tests, linked against the backend 
+																 library and GoogleTest.
+]]

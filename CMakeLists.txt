@@ -2,8 +2,48 @@ cmake_minimum_required(VERSION 3.20)
 
 project(DietManager LANGUAGES CXX)
 
+
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+#[[
+ Loads CMake's FetchContent module, which provides the commands 
+ for retrieving external dependencies.
+]]
+
+include(FetchContent)
+
+# GoogleTest configuration
+if(MSVC)
+		# Helps avoid runtime-library mismatches.
+    set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+endif()
+
+#[[
+	Declares the dependency and specifies where to retrieve it.
+]]
+FetchContent_Declare(
+    googletest
+    GIT_REPOSITORY https://github.com/google/googletest.git
+    GIT_TAG v1.18.0
+)
+
+#[[
+  First configuration: the first time CMake is executed after GoogleTest 
+	has been introduced as a dependency. If you remove the build/ folder, 
+	you will find yourself in this case.
+
+	On the first configuration:
+	CMake downloads the repository into the build directory, typically 
+	under "build/_deps/googletest-src/".
+
+
+]]
+FetchContent_MakeAvailable(googletest)
+
+# Enable testing
+enable_testing()
+
+# Project components
 add_subdirectory(backend)
 
 # cmake -S . -B build -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
