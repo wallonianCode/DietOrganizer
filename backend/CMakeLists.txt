@@ -11,6 +11,14 @@ add_library(DietManagerBackend STATIC)
 	PUBLIC: any target that subsequently links against 
 				  DietManagerBackend will also inherit the C++20 
 					requirement.
+	CMAKE_CXX_STANDARD & target_compile_features() serve slightly 
+	different architectural purposes.
+
+	CMAKE_CXX_STANDARD: project-wide configuration
+	target_compile_features(): ensures, in the PUBLIC case, that 
+													   the requirement is propagated to
+														 any target linking against 
+														 DietManagerBackend.
 ]]
 target_compile_features(DietManagerBackend PUBLIC cxx_std_20)
 

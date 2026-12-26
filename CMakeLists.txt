@@ -1,5 +1,33 @@
 cmake_minimum_required(VERSION 3.20)
 
+#[[
+	Configure the targets to be compiled according to the C++ 20
+	language standard.
+	Concretely, CMake will translate this requirement into the 
+	appropriate compiler options.
+	For gcc, this typically means -std=c++20.
+]]
+set(CMAKE_CXX_STANDARD 20)
+
+#[[
+	Prevents CMake from silently falling back to an older stanard.
+	(in case the compiler selected by CMake does not support C++20).
+]]
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+#[[
+	A compiler extension is a language feature or behaviour implemented 
+	by a compiler that goes beyond the requirements of the official 
+	C++ standard.
+	This command tells CMake to request the standard C++ dialect rather 
+	than the compiler-specific extended dialect.
+	For GCC, the difference is typically:
+	Extensions ON: 	-std=gnu++20
+	Extensions OFF: -std=c++20
+]]
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+
 project(DietManager LANGUAGES CXX)
 
 
@@ -45,5 +73,6 @@ enable_testing()
 
 # Project components
 add_subdirectory(backend)
+add_subdirectory(frontend)
 
 # cmake -S . -B build -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
