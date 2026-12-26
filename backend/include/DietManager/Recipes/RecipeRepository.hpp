@@ -17,7 +17,11 @@ class RecipeRepository
     explicit RecipeRepository(std::vector<Recipe> recipes);
 
     void addRecipe(Recipe recipe);
-    void removeRecipe(RecipeId recipeId);
+		/*
+		 * The 'nodiscard' attribute tells the compiler to warn when 
+		 * the caller ignores the result.
+		 */
+    [[nodiscard]] bool removeRecipe(RecipeId recipeId);
 		/*
 		 * std::optional<T>: is an object that either contains a 
 		 * value of type T, or nothing.

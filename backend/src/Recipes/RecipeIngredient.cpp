@@ -2,7 +2,7 @@
 
 namespace DietManager::Recipes
 {
-namespace Ingredient = DietManager::Ingredients;
+
 RecipeIngredient::RecipeIngredient(
     Ingredients::IngredientId ingredientId, double quantity,
     Ingredients::MeasurementUnit unit)
