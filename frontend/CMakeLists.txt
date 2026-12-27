@@ -24,6 +24,13 @@ target_link_libraries(DietManager
         Qt6::Widgets
 )
 
+# in order to be able to refer to include files in this way:
+# <DietManager/include/X.hpp>
+target_include_directories(DietManager
+    PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
 # C++ standard
 target_compile_features(DietManager
     PRIVATE
